@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a4fe0">
+        <animate attributeName="stop-color" values="#5a4fe0;#ffc72c;#d3141d;#1d8a3c;#e5421b;#5a4fe0" dur="12s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#2d2480">
+        <animate attributeName="stop-color" values="#2d2480;#e09b00;#7d0b10;#0d5222;#a0260b;#2d2480" dur="12s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" fill-opacity=".12"/></pattern>
+    <clipPath id="c"><rect width="1200" height="340" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="1200" height="340" fill="url(#bg)"/>
+    <g transform="translate(600 170)" opacity=".13">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/>
+        <path d="M0 0L900 -60L900 60Z M0 0L-900 -60L-900 60Z M0 0L-60 -900L60 -900Z M0 0L-60 900L60 900Z M0 0L600 600L680 520Z M0 0L-600 -600L-680 -520Z M0 0L600 -600L520 -680Z M0 0L-600 600L-520 680Z" fill="#fff"/>
+      </g>
+    </g>
+    <rect width="1200" height="340" fill="url(#dots)"/>
+    <text x="600" y="185" text-anchor="middle" font-family="Anton, Impact, 'Arial Narrow', sans-serif" font-size="150" fill="#fff" letter-spacing="4">CRAVE<tspan fill="#ffc72c">.</tspan></text>
+    <text x="600" y="232" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="600" fill="#fff" fill-opacity=".92" letter-spacing="6">ANIMATED STREET-FOOD WEBSITE</text>
+    <rect x="420" y="262" width="360" height="40" rx="20" fill="#ffc72c"/>
+    <text x="600" y="288" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700" fill="#1a1200">Developed by Syed Muhammad Tayyab</text>
+    <rect x="34" y="30" width="150" height="34" rx="17" fill="#000" fill-opacity=".25"/>
+    <text x="109" y="53" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">HTML · CSS · JS</text>
+    <g transform="translate(1100 80)">
+      <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+        <circle r="46" fill="#ffc72c"/><circle r="46" fill="none" stroke="#1a1200" stroke-width="2" stroke-dasharray="6 7"/></g>
+      <text y="-4" text-anchor="middle" font-family="Poppins, Arial" font-size="10" font-weight="700" fill="#1a1200">5 SLIDES</text>
+      <text y="16" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="22" fill="#1a1200">100%</text>
+    </g>
+  </g>
+</svg>

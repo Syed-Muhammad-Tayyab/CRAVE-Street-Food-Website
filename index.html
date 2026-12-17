@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRAVE. Street Food</title>
+<meta name="claude:search" content="An animated street-food restaurant website for a cafe brand called CRAVE. A full-screen colour-changing hero slider shows pancakes, a hot dog, pizza, tacos and a crispy chicken burger, followed by a menu with a working cart, combo deals, a scroll-driven slogan section and a bold red footer. It resembles a premium fast-food or burger joint landing page.">
+<!-- Developed by Syed Muhammad Tayyab -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#ffc72c;--red:#e3161f;--ink:#111;--cream:#fff6e5;--d:'Anton',Impact,'Arial Narrow',sans-serif;--b:'Poppins',system-ui,sans-serif;--ease:cubic-bezier(.77,0,.18,1)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0b0b0b;color:var(--ink);font:15px/1.55 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.disp{font-family:var(--d);text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:99px;font-weight:600;font-size:13px;padding:10px 20px;transition:transform .25s,box-shadow .25s,background .25s}
+.pill.y{background:var(--y);color:#1a1200;box-shadow:0 6px 18px -6px rgba(0,0,0,.45)}
+.pill.y:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(0,0,0,.55)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<style>
+.hdr{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,3vw,44px);transition:background .4s,padding .4s,backdrop-filter .4s}
+.hdr.solid{background:rgba(15,10,10,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:12px}
+.logo{font-family:var(--d);font-size:28px;color:var(--cream);letter-spacing:.01em}
+.logo span{color:var(--y)}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);font-weight:500;font-size:14px;color:#fff}
+.nav a.l{position:relative;opacity:.92}
+.nav a.l::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:var(--y);transition:right .3s}
+.nav a.l:hover::after{right:0}
+.hr{display:flex;align-items:center;gap:12px}
+.cartb{position:relative;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;transition:background .3s}
+.cartb:hover{background:rgba(255,255,255,.28)}
+.cartb i{position:absolute;top:-4px;right:-4px;background:var(--y);color:#111;font:700 11px/18px var(--b);min-width:18px;height:18px;border-radius:9px;text-align:center;font-style:normal;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cartb i.on{transform:scale(1)}
+.burger-m{display:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff}
+@media(max-width:820px){.nav{display:none}.burger-m{display:grid;place-items:center}.nav.open{display:flex;position:fixed;inset:64px 12px auto;flex-direction:column;background:#141010;border-radius:18px;padding:22px;gap:18px;align-items:flex-start;font-size:18px}}
+</style>
+<header class="hdr" id="hdr">
+  <a class="logo" href="#home" aria-label="CRAVE home">CRAVE<span>.</span></a>
+  <nav class="nav" id="nav">
+    <a class="l" href="#home">Home</a>
+    <a class="l" href="#menu">Menu</a>
+    <a class="l" href="#combos">Combos</a>
+    <a class="l" href="#about">About Us</a>
+  </nav>
+  <div class="hr">
+    <button class="cartb" id="cartBtn" aria-label="Open cart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><i id="cartCount">0</i></button>
+    <a class="pill y" href="#menu">Order Now</a>
+    <button class="burger-m" id="menuT" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<!-- ============ HERO SLIDER ============ -->
+<style>
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:var(--hb,#5a4fe0);transition:background 1s var(--ease);color:#fff}
+.hero::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.075) 0 5deg,transparent 5deg 12deg);animation:spin 90s linear infinite;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.4px) 0 0/16px 16px,radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.22),transparent 55%),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.35),transparent 60%);pointer-events:none;mask:linear-gradient(#000,#000)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slide{position:absolute;inset:0;z-index:2;pointer-events:none}
+.slide.on{pointer-events:auto}
+.bw{position:absolute;left:0;right:0;text-align:center;font-family:var(--d);text-transform:uppercase;font-size:clamp(110px,19.5vw,330px);line-height:.85;color:var(--wc);white-space:nowrap;letter-spacing:.01em}
+.bw.t{top:clamp(70px,9vh,100px)}
+.bw.b{bottom:clamp(90px,15vh,150px);opacity:.9}
+.bw span{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 1s var(--ease),opacity .6s}
+.slide.on .bw span{transform:none;opacity:1}
+.slide.on .bw span:nth-child(2){transition-delay:.04s}.slide.on .bw span:nth-child(3){transition-delay:.08s}.slide.on .bw span:nth-child(4){transition-delay:.12s}.slide.on .bw span:nth-child(5){transition-delay:.16s}.slide.on .bw span:nth-child(6){transition-delay:.2s}
+.slide.out .bw span{transform:translateY(-110%);opacity:0;transition-duration:.7s}
+.food{position:absolute;left:50%;top:53%;width:var(--fw,40vw);max-width:var(--fmax,660px);transform:translate(-50%,-50%) rotate(-28deg) scale(.4);opacity:0;transition:transform 1.15s var(--ease),opacity .7s;z-index:3;filter:drop-shadow(0 40px 40px rgba(0,0,0,.38)) drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.slide.on .food{transform:translate(-50%,-50%) rotate(var(--fr,0deg)) scale(1);opacity:1;transition-delay:.15s}
+.slide.out .food{transform:translate(-50%,-50%) rotate(25deg) scale(1.35) translateX(30%);opacity:0;transition-duration:.8s}
+.food img{width:100%;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(1.5deg)}}
+.lt{position:absolute;left:clamp(16px,3.6vw,56px);top:46%;width:min(340px,30vw);z-index:4}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.25);padding:6px 12px 6px 8px;border-radius:99px;font:700 10.5px var(--b);text-transform:uppercase;letter-spacing:.06em;color:var(--tc,#fff)}
+.tag b{width:16px;height:16px;border-radius:50%;background:var(--y);display:grid;place-items:center;color:#111;font-size:9px}
+.lt h2{font-family:var(--d);font-size:clamp(34px,3.7vw,58px);line-height:.95;text-transform:uppercase;margin:14px 0 12px;color:var(--hc,#fff)}
+.lt p{font-size:14px;max-width:300px;color:var(--pc,rgba(255,255,255,.9))}
+.lt>*{opacity:0;transform:translateY(26px);transition:transform .9s var(--ease),opacity .6s}
+.slide.on .lt>*{opacity:1;transform:none}
+.slide:not(.on) .lt>*{opacity:0}
+.slide.on .lt>:nth-child(1){transition-delay:.35s}.slide.on .lt>:nth-child(2){transition-delay:.45s}.slide.on .lt>:nth-child(3){transition-delay:.55s}
+.slide.out .lt>*{opacity:0;transform:translateY(-20px);transition-delay:0s!important}
+.rt{position:absolute;right:clamp(16px,3.6vw,56px);top:44%;z-index:4;display:flex;flex-direction:column;align-items:center;gap:22px}
+.price{width:112px;height:112px;display:grid;place-items:center;position:relative;transform:scale(0) rotate(-90deg);transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
+.slide.on .price{transform:scale(1) rotate(-12deg);transition-delay:.5s}
+.price svg{position:absolute;inset:0;animation:spin 18s linear infinite}
+.price span{position:relative;font-family:var(--d);font-size:30px;color:#1a1200;text-align:center;line-height:.9}
+.price small{display:block;font:700 9px var(--b);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.addc{opacity:0;transform:translateX(30px);transition:all .8s var(--ease)}
+.slide.on .addc{opacity:1;transform:none;transition-delay:.65s}
+.chip{position:absolute;left:50%;bottom:118px;transform:translate(-50%,20px);z-index:5;background:var(--y);color:#1a1200;font:700 11px var(--b);padding:7px 16px;border-radius:99px;box-shadow:0 6px 16px rgba(0,0,0,.25);opacity:0;transition:all .7s var(--ease);white-space:nowrap}
+.slide.on .chip{opacity:1;transform:translate(-50%,0);transition-delay:.7s}
+.fl{position:absolute;z-index:1;opacity:0;transition:opacity 1s,transform 1.4s var(--ease);filter:blur(var(--bl,0px)) drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.slide.on .fl{opacity:var(--o,1);transition-delay:.4s}
+.fl img{animation:drift 7s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(10px,-18px) rotate(12deg)}}
+/* fixed controls */
+.stamp{position:absolute;left:clamp(16px,3vw,44px);top:88px;width:94px;height:94px;z-index:6;color:var(--y)}
+.stamp svg{animation:spin 14s linear infinite;width:100%;height:100%}
+.stamp b{position:absolute;inset:30px;border-radius:50%;background:var(--y);display:grid;place-items:center;color:#111;font:700 16px var(--d)}
+.thumbs{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:10px;z-index:6}
+.thumbs button{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;overflow:hidden;transition:transform .35s,border-color .35s,background .35s}
+.thumbs button img{width:82%;height:82%;object-fit:contain}
+.thumbs button.on{transform:translateY(-8px) scale(1.18);border-color:#fff;background:rgba(255,255,255,.38)}
+.ctr{position:absolute;left:clamp(16px,3.6vw,56px);bottom:40px;z-index:6;display:flex;align-items:center;gap:12px;font:600 13px var(--b)}
+.ring{position:relative;width:54px;height:54px;display:grid;place-items:center;font:700 16px var(--d)}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:2.5}
+.ring .pg{stroke:#fff;stroke-dasharray:157;stroke-dashoffset:157}
+.ctr .tot{opacity:.75}
+.pause{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;color:#fff}
+.arr{position:absolute;right:clamp(16px,3.6vw,56px);bottom:44px;z-index:6;display:flex;gap:8px}
+.arr button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);color:#fff;display:grid;place-items:center;transition:background .3s,color .3s}
+.arr button:hover{background:#fff;color:#111}
+.hero.dark-ui .ring .pg{stroke:#a3121a}.hero.dark-ui .ctr,.hero.dark-ui .pause,.hero.dark-ui .arr button{color:#7a1015;border-color:rgba(122,16,21,.45)}.hero.dark-ui .thumbs button{border-color:rgba(122,16,21,.25)}.hero.dark-ui .thumbs button.on{border-color:#a3121a}
+@media(max-width:900px){
+ .bw{font-size:clamp(90px,26vw,200px)}
+ .food{--fw:78vw!important;top:46%}
+ .lt{left:16px;right:16px;width:auto;top:auto;bottom:140px;text-align:left}
+ .lt h2{font-size:34px}.lt p{display:none}
+ .rt{top:auto;bottom:150px;right:16px;gap:10px}.price{width:84px;height:84px}.price span{font-size:22px}.addc{display:none}
+ .bw.b{bottom:auto;top:47%}.ctr .tot{display:none}.thumbs{gap:6px}
+ .chip{display:none}.stamp{display:none}.thumbs button{width:36px;height:36px}.arr{display:none}.thumbs{bottom:34px;left:auto;right:16px;transform:none}.ctr{bottom:30px}
+}
+</style>
+<section class="hero" id="home" aria-roledescription="carousel" aria-label="Featured food">
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="cp" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-family="Poppins" font-weight="700" font-size="9.4" fill="currentColor" letter-spacing="2.2"><textPath href="#cp">• STREET FOOD • MADE FRESH • SINCE 2019 </textPath></text></svg><b>C.</b></div>
+  <div id="slides"></div>
+  <div class="ctr"><div class="ring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" stroke="rgba(255,255,255,.25)"/><circle class="pg" id="pg" cx="27" cy="27" r="25"/></svg><span id="num">01</span></div><span class="tot">/ 05</span><button class="pause" id="pause" aria-label="Pause slideshow"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="pIco"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg></button></div>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="arr"><button id="prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><button id="next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<!-- ============ PICK YOUR CRAVING ============ -->
+<style>
+.menu{background:#f4f2ee;padding:clamp(70px,9vw,130px) clamp(16px,3.6vw,56px) clamp(70px,8vw,120px);border-radius:0}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;max-width:1320px;margin:0 auto 46px}
+.mhead h2{font-size:clamp(56px,8.6vw,138px);color:#121212}
+.mhead p{max-width:330px;color:#555;font-size:14.5px}
+.grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{position:relative;border-radius:30px;overflow:hidden;color:#fff;min-height:430px;padding:34px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);isolation:isolate;transform:translateY(60px);opacity:0;transition:transform 1s var(--ease),opacity .8s}
+.card.in{transform:none;opacity:1}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 0deg at 70% 40%,rgba(255,255,255,.06) 0 6deg,transparent 6deg 14deg),radial-gradient(circle at 70% 40%,rgba(255,255,255,.25),transparent 55%)}
+.card .im{position:absolute;right:-3%;top:4%;width:56%;transition:transform .8s var(--ease);filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
+.card:hover .im{transform:scale(1.07) rotate(-4deg)}
+.card>:not(.im){position:relative;z-index:2}
+.card .sm{font-size:12px;opacity:.85;margin-bottom:6px;font-weight:500}
+.card h3{font-size:clamp(36px,3.6vw,58px);max-width:60%}
+.card .ds{font-size:13px;opacity:.85;max-width:52%;margin:10px 0 18px}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.card .pr{font-family:var(--d);font-size:38px}
+.qty{display:flex;align-items:center;background:rgba(0,0,0,.22);border-radius:99px;padding:4px}
+.qty button{width:30px;height:30px;border-radius:50%;color:#fff;font-size:16px;font-weight:700}
+.qty button:hover{background:rgba(255,255,255,.18)}
+.qty span{min-width:22px;text-align:center;font-weight:700;font-size:14px}
+.card.wide{grid-column:1/-1;min-height:400px;padding-left:46%}
+.card.wide .im{left:2%;right:auto;top:50%;width:42%;transform:translateY(-50%)}
+.card.wide:hover .im{transform:translateY(-50%) scale(1.06) rotate(3deg)}
+.card.dk{color:#2a1300}.card.dk .qty{background:rgba(0,0,0,.12)}.card.dk .qty button{color:#2a1300}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.card,.card.wide{padding:26px;min-height:440px}.card .im,.card.wide .im{width:70%;right:-6%;left:auto;top:4%;transform:none}.card.wide:hover .im{transform:scale(1.05)}.card h3,.card .ds{max-width:100%}}
+</style>
+<section class="menu" id="menu">
+  <div class="mhead">
+    <h2 class="disp">Pick your<br>craving.</h2>
+    <p>Five street-food legends, cooked to order and stacked with flavour. Tap a card, pick your quantity and drop it straight into your bag.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ============ COMBO DROPS ============ -->
+<style>
+.combos{background:#0b0b0b;color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(70px,9vw,130px)}
+.tapes{position:relative;height:170px;margin-bottom:40px}
+.tape{position:absolute;left:-5%;right:-5%;top:50%;background:var(--y);color:#111;font-family:var(--d);font-size:clamp(26px,3vw,44px);text-transform:uppercase;padding:12px 0;white-space:nowrap;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.tape.a{transform:translateY(-50%) rotate(-3deg);z-index:2}
+.tape.b{transform:translateY(-50%) rotate(2.5deg);background:#1d1d1d;color:#5a5a5a}
+.tape .trk{display:inline-flex;animation:mq 26s linear infinite}
+.tape.b .trk{animation-direction:reverse}
+.tape .trk span{padding-right:28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.chead{max-width:1320px;margin:0 auto 40px;padding:0 clamp(16px,3.6vw,56px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.chead h2{font-size:clamp(60px,9vw,150px)}
+.chead p{max-width:330px;color:#aaa;font-size:14.5px}
+.cgrid{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3.6vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cc{position:relative;border-radius:28px;padding:30px 28px 0;min-height:560px;overflow:hidden;background:var(--g);display:flex;flex-direction:column;transform:translateY(60px);opacity:0;transition:transform 1s var(--ease),opacity .8s,box-shadow .4s}
+.cc.in{transform:none;opacity:1}
+.cc:hover{box-shadow:0 30px 60px -20px var(--sh)}
+.badge{align-self:flex-start;background:var(--y);color:#111;font:700 10.5px var(--b);padding:5px 11px;border-radius:99px;margin-bottom:16px}
+.cc h3{font-size:clamp(40px,3.8vw,60px)}
+.cc .inc{font-size:12.5px;opacity:.85;margin:8px 0 16px}
+.cc .pp{display:flex;align-items:baseline;gap:10px}
+.cc .pp b{font-family:var(--d);font-size:clamp(52px,5vw,78px);font-weight:400;line-height:1}
+.cc .pp s{opacity:.6;font-size:14px}
+.cc .pill{align-self:flex-start;margin-top:18px}
+.cc .pics{margin-top:auto;position:relative;height:190px}
+.cc .pics img{position:absolute;bottom:-14px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.4));transition:transform .7s var(--ease)}
+.cc:hover .pics img:first-child{transform:translateY(-12px) rotate(-6deg)}
+.cc:hover .pics img:last-child{transform:translateY(-12px) rotate(6deg)}
+.box{max-width:1320px;margin:22px auto 0;padding:0 clamp(16px,3.6vw,56px)}
+.boxin{position:relative;border-radius:30px;overflow:hidden;background:linear-gradient(110deg,#d81717 0%,#ee3b16 55%,#f26a14 100%);min-height:340px;padding:44px clamp(24px,4vw,56px);display:flex;align-items:center;isolation:isolate}
+.boxin::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-conic-gradient(from 0deg at 75% 50%,rgba(255,255,255,.07) 0 6deg,transparent 6deg 14deg)}
+.boxin .wm{position:absolute;right:-2%;bottom:-24%;font-family:var(--d);font-size:280px;color:rgba(255,255,255,.07);z-index:-1;line-height:1}
+.boxin .tx{max-width:470px;position:relative;z-index:2}
+.boxin h3{font-size:clamp(46px,5.4vw,88px)}
+.boxin .inc{font-size:13px;opacity:.9;margin:10px 0 14px}
+.boxin .pp{display:flex;align-items:baseline;gap:12px}
+.boxin .pp b{font-family:var(--d);font-weight:400;font-size:clamp(58px,6vw,92px);line-height:1}
+.boxin .pp s{opacity:.65}
+.spread{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:56%;height:100%}
+.spread img{position:absolute;filter:drop-shadow(0 22px 20px rgba(0,0,0,.4));transition:transform .8s var(--ease)}
+.boxin:hover .spread img{transform:translateY(-10px)}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.cc{min-height:470px}.boxin{flex-direction:column;align-items:flex-start;padding-bottom:230px}.spread{width:100%;height:240px;top:auto;bottom:0;transform:none;right:0}}
+</style>
+<section class="combos" id="combos">
+  <div class="tapes" aria-hidden="true">
+    <div class="tape b"><div class="trk" id="tb"></div></div>
+    <div class="tape a"><div class="trk" id="ta"></div></div>
+  </div>
+  <div class="chead">
+    <h2 class="disp">Combo drops</h2>
+    <p>Bigger appetite? Our combos pair the crowd favourites and save you up to $6.49 on every order.</p>
+  </div>
+  <div class="cgrid" id="cgrid"></div>
+  <div class="box">
+    <div class="boxin cc-r" id="ubox">
+      <span class="wm" aria-hidden="true">BOX</span>
+      <div class="tx">
+        <span class="badge">Feeds 3–4</span>
+        <h3 class="disp">Ultimate<br>cravings box</h3>
+        <p class="inc">Berry Bliss Pancakes • The Ultimate Loaded Dog • Cheesy Pepperoni Slice • Mexican Crunch Taco • The Crispy King</p>
+        <div class="pp"><b>$28.99</b><s>$35.45</s></div>
+        <button class="pill y" style="margin-top:18px" data-add="Ultimate Cravings Box|28.99"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>Order combo</button>
+      </div>
+      <div class="spread" aria-hidden="true">
+        <img src="assets/img/pancakes.webp" alt="" style="width:30%;left:0;bottom:12%">
+        <img src="assets/img/hotdog.webp" alt="" style="width:34%;left:20%;top:8%;transform:rotate(-8deg)">
+        <img src="assets/img/pizza.webp" alt="" style="width:20%;left:44%;bottom:6%;transform:rotate(18deg)">
+        <img src="assets/img/taco.webp" alt="" style="width:30%;right:14%;top:12%">
+        <img src="assets/img/burger.webp" alt="" style="width:26%;right:0;bottom:10%">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIFE IS TOO SHORT (scroll) ============ -->
+<style>
+.life{position:relative;height:360vh;background:#0b0b0b}
+.lstick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:var(--lb,#a8684a);transition:background .25s linear}
+.lstick::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.06) 0 5deg,transparent 5deg 12deg);animation:spin 120s linear infinite}
+.lstick::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(0,0,0,.35))}
+.lq{position:relative;z-index:3;text-align:center;font-family:var(--d);text-transform:uppercase;line-height:.93;font-size:clamp(54px,9.4vw,170px)}
+.lq div{white-space:nowrap}
+.lq .w{display:inline-block;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.75);background:linear-gradient(90deg,#fff 0 50%,transparent 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;transition:background-position .15s linear,transform .4s}
+.lq .l1{font-size:.62em}
+.lfl{position:absolute;z-index:2;will-change:transform;filter:drop-shadow(0 24px 22px rgba(0,0,0,.4))}
+.hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;color:#fff;font-size:12px;opacity:.8;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint i{width:22px;height:34px;border:2px solid #fff;border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;background:#fff;border-radius:2px;transform:translateX(-50%);animation:sc 1.6s infinite}
+@keyframes sc{60%{transform:translate(-50%,10px);opacity:0}}
+</style>
+<section class="life" id="life">
+  <div class="lstick" id="lstick">
+    <img class="lfl" data-p="-.9,-.5,-40" src="assets/img/pancakes.webp" alt="" style="width:18vw;left:6%;top:16%">
+    <img class="lfl" data-p=".8,-.4,30" src="assets/img/pizza.webp" alt="" style="width:11vw;right:10%;top:10%">
+    <img class="lfl" data-p="-.7,.6,25" src="assets/img/hotdog.webp" alt="" style="width:20vw;left:12%;bottom:8%">
+    <img class="lfl" data-p=".9,.5,-25" src="assets/img/taco.webp" alt="" style="width:19vw;right:6%;bottom:12%">
+    <img class="lfl" data-p="0,-.9,15" src="assets/img/burger.webp" alt="" style="width:11vw;left:46%;top:2%">
+    <div class="lq" id="lq">
+      <div class="l1"><span class="w">Life</span> <span class="w">is</span> <span class="w">too</span> <span class="w">short.</span></div>
+      <div><span class="w">Eat</span> <span class="w">something</span></div>
+      <div><span class="w">amazing.</span></div>
+    </div>
+    <div class="hint"><i></i>Keep scrolling</div>
+  </div>
+</section>
+
+<!-- ============ NO SHORTCUTS ============ -->
+<style>
+.about{background:#f4f2ee;padding:clamp(80px,10vw,150px) clamp(16px,3.6vw,56px)}
+.ain{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.about h2{font-size:clamp(56px,7.6vw,124px);color:#121212}
+.about h2 em{font-style:normal;color:var(--red);display:block}
+.about .lead{margin-top:24px;max-width:460px;color:#555;font-size:15px}
+.stats{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+.stats b{display:block;font-family:var(--d);font-weight:400;font-size:52px;color:var(--red);line-height:1}
+.stats span{font-size:12.5px;color:#666}
+.feat{border-top:1.5px solid #d9d4cb}
+.feat div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding:28px 0;border-bottom:1.5px solid #d9d4cb;transform:translateX(40px);opacity:0;transition:transform .9s var(--ease),opacity .7s}
+.feat div.in{transform:none;opacity:1}
+.feat h4{font-family:var(--d);font-weight:400;font-size:30px;line-height:.95;text-transform:uppercase;color:#151515}
+.feat p{color:#5c5c5c;font-size:14px}
+@media(max-width:860px){.ain{grid-template-columns:minmax(0,1fr)}.feat div{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section class="about" id="about">
+  <div class="ain">
+    <div>
+      <h2 class="disp">Real street food,<em>no shortcuts.</em></h2>
+      <p class="lead">CRAVE started as a late-night food truck with one griddle and a long queue. Today we still hand-batter every fillet, fold every taco to order and flip pancakes until the very last ticket.</p>
+      <div class="stats">
+        <div><b data-n="5">0</b><span>Signature legends</span></div>
+        <div><b data-n="12">0</b><span>Minutes, kitchen to door</span></div>
+        <div><b data-n="7">0</b><span>Nights a week</span></div>
+      </div>
+    </div>
+    <div class="feat" id="feat">
+      <div><h4>Cooked<br>to order</h4><p>Nothing sits under a heat lamp. Your order hits the grill the moment you tap checkout, so every bite lands hot and crisp.</p></div>
+      <div><h4>Fresh<br>every day</h4><p>Buns baked each morning, salsa chopped by hand and berries delivered daily. If it isn't fresh, it doesn't go out.</p></div>
+      <div><h4>Packed<br>to travel</h4><p>Vented boxes and sauces on the side keep crunch crunchy and syrup where it belongs, all the way to your door.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+.ft{background:linear-gradient(180deg,#e3161f,#c90f17);color:#fff;position:relative;overflow:hidden;padding:clamp(70px,8vw,120px) clamp(16px,3.6vw,56px) 0}
+.ft .big{font-size:clamp(62px,10.4vw,186px);max-width:1320px;margin:0 auto 60px;text-shadow:0 8px 30px rgba(0,0,0,.18)}
+.fgrid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px}
+.ft .logo{font-size:34px;color:#fff}
+.ft .logo span{color:var(--y)}
+.ft p{font-size:13.5px;opacity:.9;margin:10px 0 18px;max-width:330px}
+.sub{display:flex;gap:10px;flex-wrap:wrap}
+.sub input{flex:1;min-width:200px;max-width:280px;background:transparent;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;color:#fff;padding:12px 18px;font:16px var(--b)}
+.sub input::placeholder{color:rgba(255,255,255,.75)}
+.sub input:focus{outline:none;border-color:var(--y)}
+.ft h5{font:700 11px var(--b);text-transform:uppercase;letter-spacing:.1em;opacity:.75;margin-bottom:16px}
+.ft ul{list-style:none;display:grid;gap:10px;font-size:14px}
+.ft ul a:hover{color:var(--y)}
+.ft li{display:flex;gap:9px;align-items:flex-start}
+.soc{display:flex;gap:10px;margin-top:26px}
+.soc a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;transition:background .3s,transform .3s}
+.soc a:hover{background:var(--y);color:#111;transform:translateY(-3px)}
+.fbot{max-width:1320px;margin:56px auto 0;padding:20px 0;border-top:1px solid rgba(255,255,255,.25);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;opacity:.9;position:relative;z-index:2}
+.fbot b{color:var(--y)}
+.ghost{font-family:var(--d);text-align:center;font-size:clamp(130px,27vw,470px);line-height:.78;color:rgba(0,0,0,.14);margin-top:10px;letter-spacing:.02em;user-select:none}
+.msg{font-size:13px;margin-top:10px;min-height:20px;color:var(--y)}
+@media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="ft" id="contact">
+  <h2 class="big disp">Flavours<br>without limits.</h2>
+  <div class="fgrid">
+    <div>
+      <a class="logo" href="#home">CRAVE<span>.</span></a>
+      <p>Get first word on new drops, late-night specials and combo deals.</p>
+      <form class="sub" id="sub" novalidate>
+        <input id="email" type="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+        <button class="pill y" type="submit">Subscribe</button>
+      </form>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="soc">
+        <a href="https://instagram.com" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://tiktok.com" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.3 1.9 3.8 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.6A5.5 5.5 0 1 1 11 10v3.2a2.4 2.4 0 1 0 2.3 2.4V3z"/></svg></a>
+        <a href="https://x.com" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+        <a href="https://youtube.com" aria-label="YouTube"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.4-1.2.4-3.8.4-3.8s0-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+      </div>
+    </div>
+    <div><h5>Explore</h5><ul><li><a href="#home">Home</a></li><li><a href="#menu">Menu</a></li><li><a href="#combos">Combos</a></li><li><a href="#about">About Us</a></li></ul></div>
+    <div><h5>Contact</h5><ul>
+      <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+44 20 0000 0000</li>
+      <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>hello@crave.example</li>
+      <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Your street, Your city</li></ul></div>
+    <div><h5>Opening hours</h5><ul>
+      <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Mon–Thu · 11:00–23:00</li>
+      <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Fri–Sun · 11:00–02:00</li>
+      <li style="opacity:.75;font-size:12.5px">Delivery until 30 min before close</li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 CRAVE. Demo storefront — sample prices and details.</span><span>Developed by <b>Syed Muhammad Tayyab</b></span></div>
+  <div class="ghost" aria-hidden="true">CRAVE</div>
+</footer>
+
+<!-- ============ CART DRAWER + TOAST ============ -->
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:#fff;z-index:90;transform:translateX(100%);transition:transform .55s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid #eee}
+.dh h3{font-family:var(--d);font-weight:400;font-size:30px;text-transform:uppercase}
+.dh button{width:40px;height:40px;border-radius:50%;background:#f2f2f2;font-size:20px}
+.dl{flex:1;overflow:auto;padding:10px 24px}
+.ci{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #f0f0f0}
+.ci .th{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;background:var(--c,#eee)}
+.ci .th img{width:86%;height:86%;object-fit:contain}
+.ci h6{font-size:14px;font-weight:700}
+.ci small{color:#777}
+.ci .qty{background:#f2f2f2}.ci .qty button{color:#111}
+.empty{text-align:center;color:#888;padding:60px 0}
+.df{padding:20px 24px;border-top:1px solid #eee}
+.df .t{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:14px}
+.df .pill{width:100%;justify-content:center;padding:15px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:#111;color:#fff;padding:12px 20px;border-radius:99px;font-size:13.5px;font-weight:600;z-index:95;transition:transform .5s var(--ease);display:flex;gap:10px;align-items:center;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.toast.on{transform:translate(-50%,0)}
+.toast i{width:20px;height:20px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-style:normal;font-size:12px}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your bag">
+  <div class="dh"><h3>Your bag</h3><button id="closeD" aria-label="Close bag">×</button></div>
+  <div class="dl" id="dl"></div>
+  <div class="df"><div class="t"><span>Total</span><span id="tot">$0.00</span></div><button class="pill y" id="checkout">Checkout</button></div>
+</aside>
+<div class="toast" id="toast"><i>✓</i><span id="tmsg"></span></div>
+
+<script>
+{
+const IMG = n => `assets/img/${n}.webp`;
+const items = [
+  {id:'pancakes',img:'pancakes',bg:'#5a4fe0',wc:'rgba(236,233,255,.9)',w1:'Sweet',w2:'Bliss',tag:'Berry Bliss Pancakes',h:'Stack up<br>the happiness.',p:'Fluffy buttermilk pancakes loaded with blueberries, a melting butter cube and a slow pour of warm maple syrup.',price:8.99,name:'Berry Bliss Pancakes',fw:'27vw',fr:'-3deg',cardSm:'Berry Big Hit Breakfast',cardDs:'Five fluffy stacks, blueberries and maple.'},
+  {id:'hotdog',img:'hotdog',bg:'#ffcf3a',wc:'#e1141d',w1:'Hot',w2:'Dog',tag:'The Ultimate Loaded Dog',h:'Loaded with<br>flavour.',p:'A flame-grilled beef frank in a toasted brioche roll, piled with crispy onions, pickles, ketchup and mustard.',price:6.99,name:'The Ultimate Loaded Dog',fw:'44vw',fr:'-5deg',dark:1,hc:'#7a0f14',pc:'#5a1a10',tc:'#7a0f14',cardSm:'Fire-grilled & stacked',cardDs:'Beef frank, crispy onion, house relish.'},
+  {id:'pizza',img:'pizza',bg:'#d3141d',wc:'#f8c52e',w1:'Slice',w2:'It',tag:'Cheesy Pepperoni Slice',h:'One slice is<br>never enough.',p:'A big hand-tossed slice with crisp pepperoni cups, a blanket of stretchy mozzarella and a dusting of Italian herbs.',price:5.49,name:'Cheesy Pepperoni Slice',fw:'30vw',fr:'0deg',cardSm:'One Slice is Never Enough',cardDs:'Pepperoni cups and a mozzarella pull.'},
+  {id:'taco',img:'taco',bg:'#1d8a3c',wc:'#f8c52e',w1:'Taco',w2:'Time',tag:'Mexican Crunch Taco',h:'Crunch into<br>something wild.',p:'Golden corn shells packed with seasoned beef, crisp lettuce, fresh tomato, red onion, cheddar and fresh cilantro.',price:5.99,name:'Mexican Crunch Taco',fw:'34vw',fr:'-4deg',cardSm:'Crunch into Something Wild',cardDs:'Seasoned beef, salsa, cheddar, cilantro.'},
+  {id:'burger',img:'burger',bg:'#e5421b',wc:'rgba(255,214,130,.92)',w1:'Crispy',w2:'',tag:'The Crispy King',h:'Crunch beyond<br>expectations.',p:'A thick, buttermilk-fried chicken fillet with pickles, crisp lettuce and smoky house sauce in a glossy brioche bun.',price:7.99,name:'The Crispy King',fw:'29vw',fr:'0deg',cardSm:'Buttermilk fried, double crunch',cardDs:'Hand-battered fillet, pickles, smoky mayo.'}
+];
+const floats = {
+  pancakes:[['taco',8,78,6,.5,4],['pizza',84,16,5,.6,3],['burger',88,68,6,.45,5],['hotdog',4,20,9,.4,6]],
+  hotdog:[['burger',6,18,7,.55,4],['pizza',86,14,5,.6,3],['taco',88,66,7,.5,5],['pancakes',3,78,6,.45,6]],
+  pizza:[['pizza',6,16,6,.55,4],['burger',86,66,7,.5,5],['hotdog',84,14,9,.45,5],['taco',3,78,6,.45,6]],
+  taco:[['pizza',7,14,5,.6,3],['hotdog',85,14,9,.5,5],['burger',88,68,6,.5,4],['pancakes',2,78,6,.4,6]],
+  burger:[['taco',5,16,8,.5,4],['pizza',88,14,5,.6,3],['hotdog',85,66,9,.45,5],['pancakes',3,78,6,.4,6]]
+};
+const split = s => [...s].map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('');
+const star = (c='#ffc72c') => `<svg viewBox="0 0 100 100"><path fill="${c}" d="${(()=>{let d='';for(let i=0;i<32;i++){const a=i/32*Math.PI*2,r=i%2?44:50;d+=(i?'L':'M')+(50+Math.cos(a)*r).toFixed(1)+' '+(50+Math.sin(a)*r).toFixed(1)}return d+'Z'})()}"/></svg>`;
+
+/* ---- hero ---- */
+const hero = document.getElementById('home'), slidesEl = document.getElementById('slides');
+slidesEl.innerHTML = items.map((it,i)=>`
+<div class="slide" data-i="${i}" style="--wc:${it.wc};--fw:${it.fw};--fr:${it.fr};${it.hc?`--hc:${it.hc};--pc:${it.pc};--tc:${it.tc};`:''}">
+  ${floats[it.id].map(([f,x,y,w,o,b])=>`<div class="fl" style="left:${x}%;top:${y}%;width:${w}vw;--o:${o+.4};--bl:${b>4?2:0}px"><img src="${IMG(f)}" alt="" style="animation-delay:-${b}s"></div>`).join('')}
+  <div class="bw t" aria-hidden="true">${split(it.w1)}</div>
+  ${it.w2?`<div class="bw b" aria-hidden="true">${split(it.w2)}</div>`:''}
+  <div class="food"><img src="${IMG(it.img)}" alt="${it.name}"></div>
+  <div class="lt"><span class="tag"><b>★</b>${it.tag}</span><h2>${it.h}</h2><p>${it.p}</p></div>
+  <div class="rt"><div class="price">${star()}<span><small>Only</small>$${it.price}</span></div><button class="pill y addc" data-add="${it.name}|${it.price}|${it.img}">+ Add to cart</button></div>
+  <div class="chip">${it.name}</div>
+</div>`).join('');
+document.getElementById('thumbs').innerHTML = items.map((it,i)=>`<button data-go="${i}" aria-label="${it.name}"><img src="${IMG(it.img)}" alt=""></button>`).join('');
+const slides=[...document.querySelectorAll('.slide')], thumbs=[...document.querySelectorAll('[data-go]')];
+const pg=document.getElementById('pg'), num=document.getElementById('num');
+let cur=-1, t0=0, paused=false, el=0; const DUR=5200;
+function go(i){
+  i=(i+items.length)%items.length; if(i===cur)return;
+  if(cur>-1){const o=slides[cur];o.classList.remove('on');o.classList.add('out');setTimeout(()=>o.classList.remove('out'),900)}
+  cur=i; slides[i].classList.add('on'); hero.style.setProperty('--hb',items[i].bg);
+  hero.classList.toggle('dark-ui',!!items[i].dark);
+  thumbs.forEach((b,k)=>b.classList.toggle('on',k===i));
+  num.textContent=String(i+1).padStart(2,'0'); el=0; t0=performance.now();
+}
+function tick(now){
+  if(!paused){el=now-t0; if(el>=DUR){go(cur+1)} }
+  else t0=now-el;
+  pg.style.strokeDashoffset=157-157*Math.min(el/DUR,1);
+  requestAnimationFrame(tick);
+}
+go(0); requestAnimationFrame(tick);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+thumbs.forEach(b=>b.onclick=()=>go(+b.dataset.go));
+const pIco=document.getElementById('pIco');
+document.getElementById('pause').onclick=e=>{paused=!paused;pIco.innerHTML=paused?'<path d="M3 1l8 5-8 5z"/>':'<rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/>';e.currentTarget.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')};
+addEventListener('keydown',e=>{if(scrollY<innerHeight*.8){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)}});
+let sx=null; hero.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+hero.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));sx=null});
+hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX/r.width-.5),y=(e.clientY/r.height-.5);slides[cur]?.querySelectorAll('.fl').forEach((f,k)=>f.style.transform=`translate(${x*(k%2?30:-24)}px,${y*(k%2?-20:26)}px)`)});
+
+/* ---- menu cards ---- */
+const cardOrder=[['pancakes','#5b4fe2'],['hotdog','#ffc93a',1],['pizza','#d8141c'],['taco','#1e8b3d'],['burger','linear-gradient(110deg,#e0321a,#f2781c)',0,1]];
+document.getElementById('grid').innerHTML=cardOrder.map(([id,c,dk,wide])=>{const it=items.find(x=>x.id===id);return `
+<article class="card${dk?' dk':''}${wide?' wide':''}" style="--c:${c}">
+  <img class="im" src="${IMG(it.img)}" alt="${it.name}" loading="lazy">
+  <div class="sm">${it.cardSm}</div><h3 class="disp">${it.name}</h3><p class="ds">${it.cardDs}</p>
+  <div class="row"><span class="pr">$${it.price}</span><div class="qty"><button data-q="-1" aria-label="Fewer">−</button><span>1</span><button data-q="1" aria-label="More">+</button></div><button class="pill y" data-add="${it.name}|${it.price}|${it.img}" data-card>Add to cart</button></div>
+</article>`}).join('');
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const s=b.parentElement.querySelector('span');s.textContent=Math.max(1,Math.min(20,+s.textContent+ +b.dataset.q))});
+
+/* ---- combos ---- */
+const tape='Spend more • Combo drops • Save up to $6.49 • ';
+document.getElementById('ta').innerHTML=`<span>${tape.repeat(4)}</span><span>${tape.repeat(4)}</span>`;
+document.getElementById('tb').innerHTML=`<span>${'Combo drops • Late-night specials • '.repeat(4)}</span><span>${'Combo drops • Late-night specials • '.repeat(4)}</span>`;
+const combos=[
+ {n:'Street Food Duo',b:'Best seller',inc:'The Ultimate Loaded Dog + Mexican Crunch Taco',p:10.99,o:12.98,g:'linear-gradient(160deg,#25a245,#0f6b2a 70%,#9acd32 130%)',sh:'#1e8b3d',im:['hotdog','taco']},
+ {n:'Crispy Feast',b:'Most loaded',inc:'The Crispy King + Cheesy Pepperoni Slice',p:11.49,o:13.48,g:'linear-gradient(160deg,#e5281b,#f07a1a)',sh:'#e5421b',im:['burger','pizza']},
+ {n:'Sweet & Savoury',b:'Brunch pick',inc:'Berry Bliss Pancakes + The Ultimate Loaded Dog',p:12.99,o:15.98,g:'linear-gradient(160deg,#6a5ff0,#3d31c4)',sh:'#5a4fe0',im:['pancakes','hotdog']}
+];
+document.getElementById('cgrid').innerHTML=combos.map(c=>`
+<article class="cc" style="--g:${c.g};--sh:${c.sh}">
+  <span class="badge">${c.b}</span><h3 class="disp">${c.n.replace(' ','<br>')}</h3><p class="inc">${c.inc}</p>
+  <div class="pp"><b>$${c.p}</b><s>$${c.o}</s></div>
+  <button class="pill y" data-add="${c.n}|${c.p}|${c.im[0]}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg>Order combo</button>
+  <div class="pics"><img src="${IMG(c.im[0])}" alt="" style="left:-4%;width:54%"><img src="${IMG(c.im[1])}" alt="" style="right:-4%;width:46%"></div>
+</article>`).join('');
+
+/* ---- reveal on scroll ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.card,.cc,.feat div').forEach((n,i)=>{n.style.transitionDelay=(i%3)*.1+'s';io.observe(n)});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target,n=+b.dataset.n;let k=0;const s=setInterval(()=>{b.textContent=++k;if(k>=n)clearInterval(s)},70)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(b=>cio.observe(b));
+
+/* ---- header + life section scroll ---- */
+const hdr=document.getElementById('hdr'), life=document.getElementById('life'), ls=document.getElementById('lstick');
+const words=[...document.querySelectorAll('#lq .w')], lfl=[...document.querySelectorAll('.lfl')];
+const pal=[[168,104,74],[150,20,24],[74,44,28],[22,96,46],[18,14,12]];
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+function onScroll(){
+  hdr.classList.toggle('solid',scrollY>40);
+  const r=life.getBoundingClientRect(), tot=r.height-innerHeight, p=Math.min(1,Math.max(0,-r.top/tot));
+  const seg=p*(pal.length-1), k=Math.min(pal.length-2,Math.floor(seg));
+  ls.style.setProperty('--lb',`rgb(${mix(pal[k],pal[k+1],seg-k).join(',')})`);
+  words.forEach((w,i)=>{const s=i/words.length*.82, f=Math.min(1,Math.max(0,(p-s)/(.82/words.length)));w.style.backgroundPosition=`${100-f*100}% 0`;w.style.transform=`translateY(${(1-f)*8}px)`});
+  lfl.forEach(f=>{const [dx,dy,rot]=f.dataset.p.split(',').map(Number);f.style.transform=`translate(${dx*(p-.5)*innerWidth*.35}px,${dy*(p-.5)*innerHeight*.5}px) rotate(${rot*(p-.5)*2}deg) scale(${.85+p*.3})`});
+}
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+document.getElementById('menuT').onclick=()=>document.getElementById('nav').classList.toggle('open');
+document.querySelectorAll('#nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
+
+/* ---- cart ---- */
+const colors={pancakes:'#5b4fe2',hotdog:'#ffc93a',pizza:'#d8141c',taco:'#1e8b3d',burger:'#ea5a1b'};
+let cart=[]; try{cart=JSON.parse(localStorage.getItem('crave-cart')||'[]')}catch(e){}
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem('crave-cart',JSON.stringify(cart))}catch(e){}}
+function render(){
+  const n=cart.reduce((a,c)=>a+c.q,0); $('cartCount').textContent=n; $('cartCount').classList.toggle('on',n>0);
+  $('dl').innerHTML=cart.length?cart.map((c,i)=>`<div class="ci"><div class="th" style="--c:${colors[c.img]||'#eee'}"><img src="${IMG(c.img||'burger')}" alt=""></div><div><h6>${esc(c.n)}</h6><small>$${c.p.toFixed(2)} each</small></div><div class="qty"><button data-ci="${i}" data-d="-1" aria-label="Fewer">−</button><span>${c.q}</span><button data-ci="${i}" data-d="1" aria-label="More">+</button></div></div>`).join(''):'<p class="empty">Your bag is empty.<br>Go pick a craving.</p>';
+  $('tot').textContent='$'+cart.reduce((a,c)=>a+c.p*c.q,0).toFixed(2);
+}
+let tt; function toast(m){$('tmsg').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-add]'); if(b){
+    const [n,p,img]=b.dataset.add.split('|'); const q=b.hasAttribute('data-card')?+b.parentElement.querySelector('.qty span').textContent:1;
+    const f=cart.find(c=>c.n===n); f?f.q+=q:cart.push({n,p:+p,img:img||'burger',q}); save(); render();
+    toast(`${q} × ${n} added to your bag`);
+    $('cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'});
+  }
+  const d=e.target.closest('[data-ci]'); if(d){const c=cart[+d.dataset.ci];c.q+= +d.dataset.d;if(c.q<1)cart.splice(+d.dataset.ci,1);save();render()}
+});
+const open=o=>{$('drawer').classList.toggle('on',o);$('scrim').classList.toggle('on',o)};
+$('cartBtn').onclick=()=>open(true); $('closeD').onclick=()=>open(false); $('scrim').onclick=()=>open(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+$('checkout').onclick=()=>{if(!cart.length){toast('Your bag is empty');return}toast('Demo store: checkout is not connected yet');};
+render();
+
+/* ---- newsletter ---- */
+$('sub').addEventListener('submit',e=>{e.preventDefault();const v=$('email').value.trim();$('msg').textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?"You're on the list. First drop lands in your inbox soon.":'Please enter a valid email address.';if(/@/.test(v))$('email').value=''});
+}
+</script>
+</body>
+</html>
